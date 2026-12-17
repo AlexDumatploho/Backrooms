@@ -71,11 +71,11 @@ footer{text-align:center;padding:24px;border-top:4px double var(--line);font-siz
 
 <script>
 const levels=[
- {n:"Уровень 0",t:"Лобби", img: "image/Backrooms_Levels/BL_0.jpg",d:1,desc:"Бесконечные жёлтые комнаты, влажный ковёр, гул люминесцентных ламп.",more:"Классическая точка входа. Здесь легко потерять счёт времени. Выход чаще всего ищут через «ноклип» — выпадение сквозь пол."},
- {n:"Уровень 1",t:"Обитаемая зона",img: "image/Backrooms_Levels/BL_1.jpg",d:2,desc:"Бетонные склады и тёмные коридоры, иногда есть припасы.",more:"Относительно безопасен, но сущности встречаются чаще. Здесь можно найти миндальную воду."},
- {n:"Уровень 2",t:"Служебные тоннели",img: "image/Backrooms_Levels/BL_2.jpg",d:2,desc:"Трубы, жара и длинные технические тоннели.",more:"Температура растёт с каждым поворотом. Слышны шаги, когда рядом никого нет."},
- {n:"Уровень 37",t:"Бассейны",img: "image/Backrooms_Levels/BL_3.jpg",d:1,desc:"Залитые светом бассейны, тишина и покой.",more:"Один из самых спокойных уровней. Но чем дольше остаёшься, тем сложнее вспомнить, как выглядит улица."},
- {n:"Уровень !",t:"Беги",img: "image/Backrooms_Levels/BL_!.jpg",d:3,desc:"БЕГИ!",more:"!!!!!!!!!!"}
+ {n:"Уровень 0",t:"Лобби",img:"image/Backrooms_Levels/BL_0.jpg",d:1,desc:"Бесконечные жёлтые комнаты, влажный ковёр, гул люминесцентных ламп.",more:"Классическая точка входа. Здесь легко потерять счёт времени. Выход чаще всего ищут через «ноклип» — выпадение сквозь пол."},
+ {n:"Уровень 1",t:"Обитаемая зона",img:"image/Backrooms_Levels/BL_1.jpg",d:2,desc:"Бетонные склады и тёмные коридоры, иногда есть припасы.",more:"Относительно безопасен, но сущности встречаются чаще. Здесь можно найти миндальную воду."},
+ {n:"Уровень 2",t:"Служебные тоннели",img:"image/Backrooms_Levels/BL_2.jpg",d:2,desc:"Трубы, жара и длинные технические тоннели.",more:"Температура растёт с каждым поворотом. Слышны шаги, когда рядом никого нет."},
+ {n:"Уровень 37",t:"Бассейны",img:"image/Backrooms_Levels/BL_3.jpg",d:1,desc:"Залитые светом бассейны, тишина и покой.",more:"Один из самых спокойных уровней. Но чем дольше остаёшься, тем сложнее вспомнить, как выглядит улица."},
+ {n:"Уровень !",t:"Беги",img:"image/Backrooms_Levels/BL_!.jpg",d:3,desc:"БЕГИ!",more:"!!!!!!!!!!"}
 ];
 const ents=[
  {n:"Кожекрады",img:"image/Backrooms_Entity/Ent_1.jpg",desc:"Ну они типо красть твоя кожа и им это нраааавиться",more:"Кстати кто не знал они крадут кожуу ваааау"},
@@ -84,7 +84,6 @@ const ents=[
 ];
 const dl=["","Низкая","Средняя","Высокая"];
 
-
 const grid=document.getElementById("levelGrid"),fl=document.getElementById("filters");
 let cur=0;
 ["Все",1,2,3].forEach(v=>{
@@ -92,26 +91,22 @@ let cur=0;
   b.onclick=()=>{cur=v==="Все"?0:v;[...fl.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");drawLevels()};
   if(v==="Все")b.classList.add("on");fl.appendChild(b);
 });
+
 function card(o,withDanger){
   const el=document.createElement("div");
   el.className="card";
-
-  const imgHtml = o.img
-    ? `<img src="${o.img}" alt="${o.n}" style="width:100%;height:170px;object-fit:cover;border-radius:4px;margin-bottom:8px">`
-    : "";
-
-  el.innerHTML=`
-    ${imgHtml}
-    <h3>${o.n}${o.t?" — "+o.t:""}</h3>
-    ${withDanger?`<span class="tag danger-${o.d}">${dl[o.d]}</span>`:""}<p>${o.desc}</p><div class="more">${o.more}</div><button type="button">Подробнее</button>`;
+  const imgHtml=o.img
+    ?`<img src="${o.img}" alt="${o.n}" style="width:100%;height:170px;object-fit:cover;border-radius:4px;margin-bottom:8px">`
+    :"";
+  el.innerHTML=`${imgHtml}<h3>${o.n}${o.t?" — "+o.t:""}</h3>${withDanger?`<span class="tag danger-${o.d}">${dl[o.d]}</span>`:""}<p>${o.desc}</p><div class="more">${o.more}</div><button type="button">Подробнее</button>`;
   const btn=el.querySelector("button");
   btn.onclick=()=>{el.classList.toggle("open");btn.textContent=el.classList.contains("open")?"Свернуть":"Подробнее"};
   return el;
 }
+
 function drawLevels(){grid.innerHTML="";levels.filter(l=>!cur||l.d===cur).forEach(l=>grid.appendChild(card(l,true)))}
 drawLevels();
 ents.forEach(e=>document.getElementById("entGrid").appendChild(card(e,false)));
-
 
 // Трепещи перри утконос я изобрести ДЕГЕНЕРАТОР
 const A=["Жёлтые","Бетонные","Затопленные","Тёмные","Бесконечные","Пустые"];
