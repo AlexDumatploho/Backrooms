@@ -78,9 +78,9 @@ const levels=[
  {n:"Уровень !",t:"Беги",img: "image/Backrooms_Levels/BL_!.jpg",d:3,desc:"БЕГИ!",more:"!!!!!!!!!!"}
 ];
 const ents=[
- {n:"Кожекрады",desc:"Ну они типо красть твоя кожа и им это нраааавиться",more:"Кстати кто не знал они крадут кожуу ваааау"},
- {n:"Смайлеры",desc:"Светящиеся улыбки в темноте. Появляются там, где нет света.",more:"#IGGERS"},
- {n:"Тусовщики",desc:"НУ ТИПО ВЫ ПОНЯЛИ они ТУУСЯТ.",more:"=)"}
+ {n:"Кожекрады",img:"image/Backrooms_Entity/Ent_1.jpg",desc:"Ну они типо красть твоя кожа и им это нраааавиться",more:"Кстати кто не знал они крадут кожуу ваааау"},
+ {n:"Смайлеры",img:"image/Backrooms_Entity/Ent_3.jpg",desc:"Светящиеся улыбки в темноте. Появляются там, где нет света.",more:"#IGGERS"},
+ {n:"Тусовщики",img:"image/Backrooms_Entity/Ent_2.jpg",desc:"НУ ТИПО ВЫ ПОНЯЛИ они ТУУСЯТ.",more:"=)"}
 ];
 const dl=["","Низкая","Средняя","Высокая"];
 
@@ -93,8 +93,17 @@ let cur=0;
   if(v==="Все")b.classList.add("on");fl.appendChild(b);
 });
 function card(o,withDanger){
-  const el=document.createElement("div");el.className="card";
-  el.innerHTML=`<h3>${o.n}${o.t?" — "+o.t:""}</h3>`+(withDanger?`<span class="tag danger-${o.d}">${dl[o.d]}</span>`:"")+`<p>${o.desc}</p><div class="more">${o.more}</div><button type="button">Подробнее</button>`;
+  const el=document.createElement("div");
+  el.className="card";
+
+  const ImgHtml = 0.img
+    ?`<img src= "${o.img}" alt="${o.n}" style = "width:100%;height:170px;object-fit:cover;border-radius:4px;margin-bottom:8px">`
+    :"";
+  
+  el.innerHTML=`
+    ${imgHtml}
+    <h3>${o.n}${o.t?" — "+o.t:""}</h3>
+    ${withDanger?`<span class="tag danger-${o.d}">${dl[o.d]}</span>`:""}<p>${o.desc}</p><div class="more">${o.more}</div><button type="button">Подробнее</button>`;
   const btn=el.querySelector("button");
   btn.onclick=()=>{el.classList.toggle("open");btn.textContent=el.classList.contains("open")?"Свернуть":"Подробнее"};
   return el;
