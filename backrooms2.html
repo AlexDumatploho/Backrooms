@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Backrooms — Фансайт по закулисью</title>
+<meta name="search" content="Фан-сайт по Backrooms на русском: уровни, сущности, правила выживания и генератор случайных уровней. Похож на вики-энциклопедию по creepypasta и liminal spaces.">
+<style>
+:root{
+  --bg:#d9c968; --bg2:#c9b856; --ink:#2b2508; --card:#efe38a; --line:#8a7b27; --accent:#7a1f1f;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#1c1a0a;--bg2:#26230d;--ink:#e8dc8a;--card:#2f2b10;--line:#6b5f1c;--accent:#e0a040;}
+}
+:root[data-theme="dark"]{--bg:#1c1a0a;--bg2:#26230d;--ink:#e8dc8a;--card:#2f2b10;--line:#6b5f1c;--accent:#e0a040;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55;
+  background-image:repeating-linear-gradient(90deg,transparent 0 38px,rgba(0,0,0,.06) 38px 40px)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:#000;opacity:0;animation:flick 7s infinite;z-index:50}
+@keyframes flick{0%,92%,100%{opacity:0}93%{opacity:.25}94%{opacity:0}96%{opacity:.4}97%{opacity:.05}}
+header{padding:56px 20px 36px;text-align:center;border-bottom:4px double var(--line)}
+h1{font-size:clamp(2.2rem,8vw,4.5rem);margin:0;letter-spacing:.08em;text-transform:uppercase}
+header p{max-width:560px;margin:12px auto 0;font-style:italic}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg2);border-bottom:2px solid var(--line);display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:8px;z-index:20}
+nav a,button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);padding:6px 14px;cursor:pointer;text-decoration:none}
+nav a:hover,button:hover{background:var(--accent);color:var(--bg)}
+main{max-width:960px;margin:0 auto;padding:0 18px 60px}
+section{padding-top:40px}
+h2{border-bottom:2px solid var(--line);padding-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:2px solid var(--line);padding:14px}
+.card h3{margin:0 0 4px}
+.tag{font-size:.75rem;border:1px solid var(--line);padding:1px 6px;margin-right:4px}
+.danger-1{color:#2a6b1f}.danger-2{color:#a06a00}.danger-3{color:var(--accent)}
+.more{display:none;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.card.open .more{display:block}
+.filters{margin:12px 0;display:flex;gap:6px;flex-wrap:wrap}
+.filters button.on{background:var(--accent);color:var(--bg)}
+#gen{min-height:120px;white-space:pre-wrap}
+footer{text-align:center;padding:24px;border-top:4px double var(--line);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Backrooms</h1>
+  <p>Если вы выпадете из реальности в неподходящем месте, то окажетесь в да бэкрумс >:().</p>
+</header>
+<nav>
+  <a href="#levels">Уровни</a><a href="#entities">Сущности</a><a href="#gen-s">Генератор</a>
+  <button id="theme" type="button">Темка(какую сторону выберешь ты?!)</button>
+</nav>
+<main>
+  <section id="levels">
+    <h2>Уровни</h2>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="levelGrid"></div>
+  </section>
+  <section id="entities">
+    <h2>Сущности</h2>
+    <div class="grid" id="entGrid"></div>
+  </section>
+ 
+  <section id="gen-s">
+    <h2>Генератор уровня</h2>
+    <div class="card"><div id="gen">НАЖМИ НА ЭТУ (НЕ БОЛЬШУЮ И НЕ КРАСНУЮ) КНОПКУ.ИСПЫТАЙ СВОЮ УДАЧУп.</div><p><button id="genBtn" type="button">Провалиться</button></p></div>
+  </section>
+</main>
+<footer>Фан-проект. Всё описанное — материал ЛАРПЕРА. Воздруханить это моя фишка.</footer>
+
+<script>
+const levels=[
+ {n:"Уровень 0",t:"Лобби",d:1,desc:"Бесконечные жёлтые комнаты, влажный ковёр, гул люминесцентных ламп.",more:"Классическая точка входа. Здесь легко потерять счёт времени. Выход чаще всего ищут через «ноклип» — выпадение сквозь пол."},
+ {n:"Уровень 1",t:"Обитаемая зона",d:2,desc:"Бетонные склады и тёмные коридоры, иногда есть припасы.",more:"Относительно безопасен, но сущности встречаются чаще. Здесь можно найти миндальную воду."},
+ {n:"Уровень 2",t:"Служебные тоннели",d:2,desc:"Трубы, жара и длинные технические тоннели.",more:"Температура растёт с каждым поворотом. Слышны шаги, когда рядом никого нет."},
+ {n:"Уровень 37",t:"Бассейны",d:1,desc:"Залитые светом бассейны, тишина и покой.",more:"Один из самых спокойных уровней. Но чем дольше остаёшься, тем сложнее вспомнить, как выглядит улица."},
+ {n:"Уровень !",t:"Беги",d:3,desc:"БЕГИ!",more:"!!!!!!!!!!"}
+];
+const ents=[
+ {n:"Кожекрады",desc:"Ну они типо красть твоя кожа и им это нраааавиться",more:"Кстати кто не знал они крадут кожуу ваааау"},
+ {n:"Смайлеры",desc:"Светящиеся улыбки в темноте. Появляются там, где нет света.",more:"#IGGERS"},
+ {n:"Тусовщики",desc:"НУ ТИПО ВЫ ПОНЯЛИ они ТУУСЯТ.",more:"=)"}
+];
+const dl=["","Низкая","Средняя","Высокая"];
+
+
+const grid=document.getElementById("levelGrid"),fl=document.getElementById("filters");
+let cur=0;
+["Все",1,2,3].forEach(v=>{
+  const b=document.createElement("button");b.type="button";b.textContent=v===0||v==="Все"?"Все":"Опасность: "+dl[v];
+  b.onclick=()=>{cur=v==="Все"?0:v;[...fl.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");drawLevels()};
+  if(v==="Все")b.classList.add("on");fl.appendChild(b);
+});
+function card(o,withDanger){
+  const el=document.createElement("div");el.className="card";
+  el.innerHTML=`<h3>${o.n}${o.t?" — "+o.t:""}</h3>`+(withDanger?`<span class="tag danger-${o.d}">${dl[o.d]}</span>`:"")+`<p>${o.desc}</p><div class="more">${o.more}</div><button type="button">Подробнее</button>`;
+  const btn=el.querySelector("button");
+  btn.onclick=()=>{el.classList.toggle("open");btn.textContent=el.classList.contains("open")?"Свернуть":"Подробнее"};
+  return el;
+}
+function drawLevels(){grid.innerHTML="";levels.filter(l=>!cur||l.d===cur).forEach(l=>grid.appendChild(card(l,true)))}
+drawLevels();
+ents.forEach(e=>document.getElementById("entGrid").appendChild(card(e,false)));
+
+
+// Трепещи перри утконос я изобрести ДЕГЕНЕРАТОР
+const A=["Жёлтые","Бетонные","Затопленные","Тёмные","Бесконечные","Пустые"];
+const B=["коридоры","залы","офисы","склады","лестницы","парковки"];
+const C=["гудят лампы","пахнет сыростью","слышны далёкие шаги","стены чуть влажные","свет мерцает","время будто остановилось"];
+const D=["Кожекрады","Смайлеры","Тусовщики","никого","что-то невидимое"];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+document.getElementById("genBtn").onclick=()=>{
+  const num=Math.floor(Math.random()*999);
+  document.getElementById("gen").textContent=`Уровень ${num}: ${pick(A)} ${pick(B)}.\nЗдесь ${pick(C)}.\nОпасность: ${pick(dl.slice(1))}.\nЗамечено: ${pick(D)}.`;
+};
+
+// Задник
+const root=document.documentElement;
+document.getElementById("theme").onclick=()=>{
+  const dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme=dark?"light":"dark";
+};
+</script>
+</body>
+</html>
